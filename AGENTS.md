@@ -24,9 +24,10 @@ pnpm install
 ```
 
 **This repo does not need `--ignore-workspace`**, unlike `editor-formulavize`
-and `cli-formulavize`. It is absent from the parent
-`project_fviz/pnpm-workspace.yaml`'s `packages:` list, so pnpm stops at this
-repo's own `pnpm-workspace.yaml` and honours the `allowBuilds: esbuild` there. A
+and `cli-formulavize`. Where the sibling repos are checked out side by side
+under a local development overlay, this one is absent from that outer
+workspace's `packages:` list, so pnpm stops at this repo's own
+`pnpm-workspace.yaml` and honours the `allowBuilds: esbuild` there. A
 plain `pnpm install --frozen-lockfile` from inside the repo is clean and writes
 this repo's lockfile, which is exactly what CI runs. Do not copy the editor's
 or the CLI's documented install recipe here.
